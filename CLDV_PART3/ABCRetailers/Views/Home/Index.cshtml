@@ -1,0 +1,278 @@
+﻿@model ABCRetailers.Models.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    /* Custom Pink Theme */
+    .btn-pink-1 {
+        background-color: #FFC0CB; /* Light Pink */
+        color: #fff;
+    }
+
+        .btn-pink-1:hover {
+            background-color: #FFB6C1;
+        }
+
+    .btn-pink-2 {
+        background-color: #FF69B4; /* Hot Pink */
+        color: #fff;
+    }
+
+        .btn-pink-2:hover {
+            background-color: #FF1493;
+        }
+
+    .btn-pink-3 {
+        background-color: #DB7093; /* Pale Violet Red */
+        color: #fff;
+    }
+
+        .btn-pink-3:hover {
+            background-color: #C71585;
+        }
+
+    .btn-pink-4 {
+        background-color: #E75480; /* Dark Pink */
+        color: #fff;
+    }
+
+        .btn-pink-4:hover {
+            background-color: #D02090;
+        }
+
+    h1.display-4 {
+        color: #C71585 !important; /* Deep Pink headline */
+    }
+
+    .card .card-title {
+        color: #FF1493; /* Strong pink for product names */
+    }
+
+    .alert-info {
+        background-color: #F8C8DC;
+        color: #7B1F3A;
+        border-color: #F4A6C3;
+    }
+
+    .auth-buttons {
+        background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+        border-radius: 15px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .welcome-section {
+        background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+        border-radius: 15px;
+        padding: 3rem 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .featured-section {
+        background: rgba(252, 228, 236, 0.3);
+        border-radius: 15px;
+        padding: 2rem;
+    }
+</style>
+
+<!-- Authentication Buttons Section -->
+<div class="auth-buttons text-center">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h3 style="color: #880e4f;" class="mb-4">
+                <i class="fas fa-user-circle me-2"></i>Join ABC Retailers Today!
+            </h3>
+            <p class="lead mb-4" style="color: #ad1457;">
+                Sign in to access all features or create a new account to start shopping!
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a asp-controller="Login" asp-action="Login" class="btn text-white px-4 py-2"
+                   style="background: linear-gradient(45deg, #ec407a, #ad1457); border: none; min-width: 150px;">
+                    <i class="fas fa-sign-in-alt me-2"></i>Login
+                </a>
+                <a asp-controller="Login" asp-action="Register" class="btn btn-outline-pink px-4 py-2"
+                   style="border-color: #ec407a; color: #ec407a; min-width: 150px;">
+                    <i class="fas fa-user-plus me-2"></i>Register
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Welcome Section -->
+<div class="welcome-section text-center">
+    <h1 class="display-4 fw-bold mb-3">
+        <i class="fas fa-store me-3"></i>Welcome to ABC Retailers!
+    </h1>
+    <p class="lead text-dark mb-4">Your one-stop shop for the best deals and latest products</p>
+
+    <!-- Quick Stats -->
+    <div class="row justify-content-center mb-4">
+        <div class="col-auto">
+            <div class="bg-white rounded-pill px-4 py-2 shadow-sm d-inline-block mx-2">
+                <span class="fw-bold" style="color: #ec407a;">@Model?.ProductCount</span>
+                <small class="text-muted ms-1">Products</small>
+            </div>
+        </div>
+        <div class="col-auto">
+            <div class="bg-white rounded-pill px-4 py-2 shadow-sm d-inline-block mx-2">
+                <span class="fw-bold" style="color: #ec407a;">@Model?.CustomerCount</span>
+                <small class="text-muted ms-1">Customers</small>
+            </div>
+        </div>
+        <div class="col-auto">
+            <div class="bg-white rounded-pill px-4 py-2 shadow-sm d-inline-block mx-2">
+                <span class="fw-bold" style="color: #ec407a;">@Model?.OrderCount</span>
+                <small class="text-muted ms-1">Orders</small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions (Protected - will redirect to login) -->
+<div class="featured-section">
+    <h2 class="text-center mb-4" style="color: #880e4f;">
+        <i class="fas fa-rocket me-2"></i>Explore Our Platform
+    </h2>
+    <p class="text-center text-muted mb-4">Sign in to access these features</p>
+
+    <div class="row g-3">
+        <div class="col-md-3 col-sm-6">
+            <a asp-controller="Customer" asp-action="Index" class="btn btn-pink-1 btn-lg w-100 h-100 d-flex flex-column justify-content-center py-4">
+                <i class="fas fa-users fa-2x mb-2"></i>
+                <span>View Customers</span>
+                <small class="text-light mt-1">(@Model?.CustomerCount)</small>
+            </a>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <a asp-controller="Product" asp-action="Index" class="btn btn-pink-2 btn-lg w-100 h-100 d-flex flex-column justify-content-center py-4">
+                <i class="fas fa-box fa-2x mb-2"></i>
+                <span>Browse Products</span>
+                <small class="text-light mt-1">(@Model?.ProductCount)</small>
+            </a>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <a asp-controller="Order" asp-action="Index" class="btn btn-pink-3 btn-lg w-100 h-100 d-flex flex-column justify-content-center py-4">
+                <i class="fas fa-shopping-cart fa-2x mb-2"></i>
+                <span>View Orders</span>
+                <small class="text-light mt-1">(@Model?.OrderCount)</small>
+            </a>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <a asp-controller="Upload" asp-action="Index" class="btn btn-pink-4 btn-lg w-100 h-100 d-flex flex-column justify-content-center py-4">
+                <i class="fas fa-upload fa-2x mb-2"></i>
+                <span>Upload Files</span>
+                <small class="text-light mt-1">Payment Proofs</small>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Products (Public - anyone can view) -->
+<div class="mt-5">
+    <div class="row">
+        <div class="col-12">
+            <h2 class="mb-4 text-center" style="color: #880e4f;">
+                <i class="fas fa-star me-2"></i> Featured Products
+            </h2>
+
+            @if (Model?.FeaturedProducts?.Any() == true)
+            {
+                <div class="row g-3">
+                    @foreach (var product in Model.FeaturedProducts.Take(8))
+                    {
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="card h-100 shadow-sm border-0" style="border-top: 4px solid #FFB6C1;">
+                                @if (!string.IsNullOrWhiteSpace(product.ImageUrl))
+                                {
+                                    <img src="@product.ImageUrl" class="card-img-top" alt="@product.ProductName" style="height: 160px; object-fit: cover;">
+                                }
+                                else
+                                {
+                                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 160px; background-color: #fce4ec !important;">
+                                        <i class="fas fa-image fa-3x" style="color: #ec407a;"></i>
+                                    </div>
+                                }
+
+                                <div class="card-body d-flex flex-column">
+                                    <h6 class="card-title text-center mb-2" style="color: #880e4f;">@product.ProductName</h6>
+
+                                    @{
+                                        var desc = product.Description ?? "";
+                                        var truncated = desc.Length > 60 ? desc.Substring(0, 60) + "..." : desc;
+                                    }
+                                    <p class="card-text small text-muted text-center flex-grow-1" title="@(product.Description ?? "")">
+                                        @truncated
+                                    </p>
+
+                                    <div class="mt-auto text-center">
+                                        <p class="mb-1"><strong style="color:#C71585;">@product.Price.ToString("C")</strong></p>
+                                        <small class="text-muted">Stock: @product.StockAvailable</small>
+                                    </div>
+                                </div>
+                                <div class="card-footer border-0 bg-transparent text-center">
+                                    <a asp-controller="Login" asp-action="Login" class="btn btn-sm text-white w-100"
+                                       style="background: linear-gradient(45deg, #ec407a, #ad1457); border: none;">
+                                        <i class="fas fa-sign-in-alt me-1"></i>Login to Purchase
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info text-center">
+                    <i class="fas fa-info-circle"></i> No products available yet.
+                    <a asp-controller="Login" asp-action="Login" class="alert-link">Sign in</a> to add products!
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<!-- Additional Call to Action -->
+<div class="text-center mt-5 p-4" style="background: linear-gradient(135deg, #fce4ec, #f8bbd9); border-radius: 15px;">
+    <h4 style="color: #880e4f;" class="mb-3">Ready to Get Started?</h4>
+    <p class="text-dark mb-4">Join thousands of satisfied customers shopping at ABC Retailers</p>
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+        <a asp-controller="Login" asp-action="Register" class="btn text-white px-4 py-2"
+           style="background: linear-gradient(45deg, #ec407a, #ad1457); border: none;">
+            <i class="fas fa-user-plus me-2"></i>Create Account
+        </a>
+        <a asp-controller="Login" asp-action="Login" class="btn btn-outline-pink px-4 py-2"
+           style="border-color: #ec407a; color: #ec407a;">
+            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+        </a>
+    </div>
+</div>
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+    .btn-outline-pink:hover {
+        background-color: #ec407a;
+        color: white !important;
+    }
+
+    .card {
+        border-radius: 15px;
+        transition: transform 0.2s ease-in-out;
+    }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+    .btn-pink-1, .btn-pink-2, .btn-pink-3, .btn-pink-4 {
+        transition: transform 0.2s ease-in-out;
+        border-radius: 10px;
+    }
+
+        .btn-pink-1:hover, .btn-pink-2:hover, .btn-pink-3:hover, .btn-pink-4:hover {
+            transform: translateY(-2px);
+        }
+</style>

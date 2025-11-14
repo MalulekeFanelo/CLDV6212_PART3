@@ -1,0 +1,230 @@
+﻿@model ABCRetailers.Models.ViewModels.CartPageViewModel
+@{
+    ViewData["Title"] = "My Shopping Cart";
+}
+
+<style>
+    .cart-card {
+        background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .card-header-custom {
+        background: linear-gradient(45deg, #ec407a, #ad1457) !important;
+        color: white;
+        border-radius: 15px 15px 0 0 !important;
+        padding: 1.5rem;
+    }
+
+    .btn-pink {
+        background: linear-gradient(45deg, #ec407a, #ad1457);
+        color: white;
+        border: none;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+    }
+
+        .btn-pink:hover {
+            background: linear-gradient(45deg, #ad1457, #880e4f);
+            color: white;
+        }
+
+    .btn-outline-pink {
+        border: 2px solid #ec407a;
+        color: #ec407a;
+        background: transparent;
+    }
+
+        .btn-outline-pink:hover {
+            background: #ec407a;
+            color: white;
+        }
+
+    .cart-item {
+        background: white;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid #ec407a;
+    }
+
+    .quantity-input {
+        width: 70px;
+        text-align: center;
+        border: 1px solid #ec407a;
+        border-radius: 5px;
+        padding: 0.25rem;
+    }
+
+    .empty-cart-icon {
+        font-size: 4rem;
+        color: #ec407a;
+        margin-bottom: 1rem;
+    }
+
+    .total-section {
+        background: white;
+        border-radius: 10px;
+        padding: 1.5rem;
+        border-top: 3px solid #ec407a;
+    }
+</style>
+
+<div class="container mt-4 mb-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card cart-card">
+                <div class="card-header card-header-custom">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h4 class="mb-0">
+                            <i class="fas fa-shopping-cart me-2"></i>My Shopping Cart
+                        </h4>
+                        <span class="badge bg-light text-dark fs-6">
+                            @Model.CartItems.Count item@(Model.CartItems.Count != 1 ? "s" : "")
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Show error or success messages -->
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    @if (Model.CartItems.Any())
+                    {
+                        <form asp-action="UpdateQuantities" method="post">
+                            @Html.AntiForgeryToken()
+
+                            <!-- Cart Items -->
+                            <div class="mb-4">
+                                @for (int i = 0; i < Model.CartItems.Count; i++)
+                                {
+                                    var item = Model.CartItems[i];
+                                    <div class="cart-item">
+                                        <div class="row align-items-center">
+                                            <div class="col-md-4">
+                                                <h6 class="mb-1" style="color: #880e4f;">@item.ProductName</h6>
+                                                <small class="text-muted">Product ID: @item.ProductId</small>
+                                            </div>
+                                            <div class="col-md-2 text-center">
+                                                <strong style="color: #ad1457;">@item.UnitPrice.ToString("C")</strong>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <input type="hidden" name="items[@i].CartItemId" value="@item.CartItemId" />
+                                                <input type="hidden" name="items[@i].ProductId" value="@item.ProductId" />
+                                                <input type="number"
+                                                       name="items[@i].Quantity"
+                                                       value="@item.Quantity"
+                                                       min="1"
+                                                       max="100"
+                                                       class="quantity-input" />
+                                            </div>
+                                            <div class="col-md-2 text-center">
+                                                <strong style="color: #ec407a;">
+                                                    @((item.Quantity * item.UnitPrice).ToString("C"))
+                                                </strong>
+                                            </div>
+                                            <div class="col-md-2 text-end">
+                                                <button type="submit"
+                                                        formaction="@Url.Action("Remove", "Cart")"
+                                                        formmethod="post"
+                                                        class="btn btn-sm btn-outline-danger"
+                                                        onclick="return confirm('Are you sure you want to remove this item?')">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                                <input type="hidden" name="cartItemId" value="@item.CartItemId" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+
+                            <!-- Cart Summary -->
+                            <div class="total-section">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <h5 style="color: #880e4f;">Cart Summary</h5>
+                                        <p class="mb-2">Subtotal: <strong>@Model.CartItems.Sum(item => item.Quantity * item.UnitPrice).ToString("C")</strong></p>
+                                        <p class="mb-2">Items: <strong>@Model.CartItems.Sum(item => item.Quantity)</strong></p>
+                                        <small class="text-muted">Shipping and taxes calculated at checkout</small>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <div class="d-grid gap-2">
+                                            <button type="submit" class="btn btn-pink">
+                                                <i class="fas fa-sync-alt me-2"></i>Update Cart
+                                            </button>
+                                            <button type="submit"
+                                                    formaction="@Url.Action("Checkout", "Cart")"
+                                                    formmethod="post"
+                                                    class="btn btn-success">
+                                                <i class="fas fa-credit-card me-2"></i>Checkout
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+
+                        <!-- Continue Shopping -->
+                        <div class="text-center mt-4">
+                            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-pink">
+                                <i class="fas fa-arrow-left me-2"></i>Continue Shopping
+                            </a>
+                        </div>
+                    }
+                    else
+                    {
+                        <!-- Empty Cart -->
+                        <div class="text-center py-5">
+                            <div class="empty-cart-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <h4 style="color: #880e4f;">Your cart is empty</h4>
+                            <p class="text-muted mb-4">Start shopping to add items to your cart!</p>
+                            <a asp-controller="Product" asp-action="Index" class="btn btn-pink btn-lg">
+                                <i class="fas fa-shopping-bag me-2"></i>Browse Products
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Confirm before removing item
+        function confirmRemove() {
+            return confirm('Are you sure you want to remove this item from your cart?');
+        }
+
+        // Validate quantity inputs
+        document.addEventListener('DOMContentLoaded', function() {
+            const quantityInputs = document.querySelectorAll('.quantity-input');
+            quantityInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    if (this.value < 1) {
+                        this.value = 1;
+                    }
+                    if (this.value > 100) {
+                        this.value = 100;
+                    }
+                });
+            });
+        });
+    </script>
+}

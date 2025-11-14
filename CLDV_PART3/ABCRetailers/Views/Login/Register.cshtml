@@ -1,0 +1,201 @@
+﻿@model ABCRetailers.Models.ViewModels.RegistrationViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<style>
+    .register-card {
+        background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    .card-header-custom {
+        background: linear-gradient(45deg, #ec407a, #ad1457) !important;
+        color: white;
+        border-radius: 15px 15px 0 0 !important;
+        padding: 2rem;
+    }
+
+    .btn-register {
+        background: linear-gradient(45deg, #ec407a, #ad1457);
+        color: white;
+        border: none;
+        padding: 0.75rem;
+        font-weight: 600;
+    }
+
+        .btn-register:hover {
+            background: linear-gradient(45deg, #ad1457, #880e4f);
+            color: white;
+        }
+
+    .form-control:focus {
+        border-color: #ec407a;
+        box-shadow: 0 0 0 0.2rem rgba(236, 64, 122, 0.25);
+    }
+
+    .login-link {
+        color: #ec407a;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .login-link:hover {
+            color: #ad1457;
+            text-decoration: underline;
+        }
+
+    .form-check-input:checked {
+        background-color: #ec407a;
+        border-color: #ec407a;
+    }
+</style>
+
+<div class="container mt-4 mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+            <div class="card register-card">
+                <div class="card-header card-header-custom text-center">
+                    <h4 class="mb-0">Create Your ABC Retailers Account</h4>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Debug: Show all validation errors -->
+                    <div asp-validation-summary="All" class="alert alert-danger"></div>
+
+                    <!-- Show error or success messages -->
+                    @if (TempData["Error"] != null)
+                    {
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            @TempData["Error"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    @if (TempData["Success"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            @TempData["Success"]
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    }
+
+                    <form asp-action="Register" method="post">
+                        @Html.AntiForgeryToken()
+
+                        <div class="row">
+                            <!-- Personal Information -->
+                            <div class="col-md-6">
+                                <h5 class="mb-3" style="color: #880e4f; border-bottom: 2px solid #f8bbd9; padding-bottom: 0.5rem;">Personal Information</h5>
+
+                                <div class="mb-3">
+                                    <label asp-for="Username" class="form-label fw-bold" style="color: #880e4f;">Username *</label>
+                                    <input asp-for="Username" class="form-control" placeholder="Choose a username" />
+                                    <span asp-validation-for="Username" class="text-danger small"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="Email" class="form-label fw-bold" style="color: #880e4f;">Email Address *</label>
+                                    <input asp-for="Email" type="email" class="form-control" placeholder="your@email.com" />
+                                    <span asp-validation-for="Email" class="text-danger small"></span>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="FirstName" class="form-label fw-bold" style="color: #880e4f;">First Name *</label>
+                                        <input asp-for="FirstName" class="form-control" placeholder="First name" />
+                                        <span asp-validation-for="FirstName" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label asp-for="LastName" class="form-label fw-bold" style="color: #880e4f;">Last Name *</label>
+                                        <input asp-for="LastName" class="form-control" placeholder="Last name" />
+                                        <span asp-validation-for="LastName" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Account & Address Information -->
+                            <div class="col-md-6">
+                                <h5 class="mb-3" style="color: #880e4f; border-bottom: 2px solid #f8bbd9; padding-bottom: 0.5rem;">Account & Address</h5>
+
+                                <div class="mb-3">
+                                    <label asp-for="Password" class="form-label fw-bold" style="color: #880e4f;">Password *</label>
+                                    <input asp-for="Password" type="password" class="form-control" placeholder="Create a password" />
+                                    <span asp-validation-for="Password" class="text-danger small"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="ConfirmPassword" class="form-label fw-bold" style="color: #880e4f;">Confirm Password *</label>
+                                    <input asp-for="ConfirmPassword" type="password" class="form-control" placeholder="Confirm your password" />
+                                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="ShippingAddress" class="form-label fw-bold" style="color: #880e4f;">Shipping Address *</label>
+                                    <textarea asp-for="ShippingAddress" class="form-control" rows="2" placeholder="Your complete shipping address"></textarea>
+                                    <span asp-validation-for="ShippingAddress" class="text-danger small"></span>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label asp-for="Role" class="form-label fw-bold" style="color: #880e4f;">Account Type *</label>
+                                    <select asp-for="Role" class="form-select">
+                                        <option value="Customer" selected>Customer Account</option>
+                                        <option value="Admin">Administrator Account</option>
+                                    </select>
+                                    <small class="text-muted">Admin accounts require additional verification</small>
+                                    <span asp-validation-for="Role" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Information -->
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <h5 class="mb-3" style="color: #880e4f; border-bottom: 2px solid #f8bbd9; padding-bottom: 0.5rem;">Additional Information</h5>
+
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label asp-for="PhoneNumber" class="form-label" style="color: #880e4f;">Phone Number</label>
+                                        <input asp-for="PhoneNumber" class="form-control" placeholder="(555) 123-4567" />
+                                        <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label asp-for="City" class="form-label" style="color: #880e4f;">City</label>
+                                        <input asp-for="City" class="form-control" placeholder="Your city" />
+                                        <span asp-validation-for="City" class="text-danger small"></span>
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label asp-for="ZipCode" class="form-label" style="color: #880e4f;">Zip Code</label>
+                                        <input asp-for="ZipCode" class="form-control" placeholder="12345" />
+                                        <span asp-validation-for="ZipCode" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Register Button -->
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-register btn-lg">
+                                Create Account
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <p class="mb-0" style="color: #880e4f;">
+                            Already have an account?
+                            <a asp-action="Login" class="login-link">Sign in here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

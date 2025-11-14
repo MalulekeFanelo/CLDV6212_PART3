@@ -1,0 +1,90 @@
+﻿@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<style>
+    .access-denied-container {
+        background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+        border-radius: 15px;
+        padding: 3rem;
+        margin-top: 2rem;
+    }
+
+    .btn-home {
+        background: linear-gradient(45deg, #ec407a, #ad1457);
+        color: white;
+        border: none;
+        padding: 0.75rem 2rem;
+    }
+
+        .btn-home:hover {
+            background: linear-gradient(45deg, #ad1457, #880e4f);
+            color: white;
+        }
+</style>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="access-denied-container text-center">
+                <div class="mb-4">
+                    <div style="font-size: 4rem; color: #dc3545;">🚫</div>
+                </div>
+
+                <h1 class="display-5 fw-bold mb-3" style="color: #880e4f;">Access Denied</h1>
+
+                <p class="lead mb-4" style="color: #ad1457;">
+                    You do not have permission to access this page.
+                </p>
+
+                <p class="text-muted mb-4">
+                    This area requires specific permissions. If you believe this is a mistake,
+                    please contact the administrator or try logging in with a different account.
+                </p>
+
+                @{
+                    var username = Context.Session.GetString("Username");
+                    var role = Context.Session.GetString("Role");
+                }
+
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-home">
+                        Go to Homepage
+                    </a>
+
+                    @if (!string.IsNullOrEmpty(username))
+                    {
+                        <!-- Show appropriate dashboard based on session role -->
+                        @if (role == "Admin")
+                        {
+                            <a asp-controller="Home" asp-action="AdminDashboard" class="btn btn-outline-pink" style="border-color: #ec407a; color: #ec407a;">
+                                Admin Dashboard
+                            </a>
+                        }
+                        else if (role == "Customer")
+                        {
+                            <a asp-controller="Home" asp-action="CustomerDashboard" class="btn btn-outline-pink" style="border-color: #ec407a; color: #ec407a;">
+                                My Dashboard
+                            </a>
+                        }
+                    }
+                    else
+                    {
+                        <a asp-controller="Login" asp-action="Login" class="btn btn-outline-pink" style="border-color: #ec407a; color: #ec407a;">
+                            Login Again
+                        </a>
+                    }
+                </div>
+
+                <!-- Additional help information -->
+                <div class="mt-5 pt-3 border-top">
+                    <h6 style="color: #880e4f;">Need Help?</h6>
+                    <p class="text-muted small">
+                        Contact support: <strong>support@abcretailers.com</strong><br>
+                        Or call: <strong>1-800-ABC-SHOP</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

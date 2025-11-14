@@ -1,0 +1,300 @@
+﻿@model ABCRetailers.Models.ViewModels.HomeViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<style>
+    .dashboard-header {
+        background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+        border-radius: 15px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 10px;
+        border-left: 4px solid #ec407a;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        transition: transform 0.2s ease-in-out;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+    .action-card {
+        background: white;
+        border-radius: 10px;
+        border: 1px solid #f8bbd9;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        transition: all 0.2s ease-in-out;
+    }
+
+        .action-card:hover {
+            transform: translateY(-2px);
+            border-color: #ec407a;
+        }
+
+    .btn-pink {
+        background: linear-gradient(45deg, #ec407a, #ad1457);
+        color: white;
+        border: none;
+    }
+
+        .btn-pink:hover {
+            background: linear-gradient(45deg, #ad1457, #880e4f);
+            color: white;
+        }
+
+    .btn-outline-pink {
+        border-color: #ec407a;
+        color: #ec407a;
+    }
+
+        .btn-outline-pink:hover {
+            background-color: #ec407a;
+            color: white;
+        }
+
+    .admin-badge {
+        background: linear-gradient(45deg, #ec407a, #ad1457);
+        color: white;
+        padding: 0.3rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1 class="display-6 fw-bold mb-2" style="color: #880e4f;">
+                    Admin Dashboard
+                </h1>
+                <p class="lead mb-1" style="color: #ad1457;">
+                    Welcome back, <strong>@User.Identity?.Name!</strong>
+                </p>
+                <span class="admin-badge">Administrator</span>
+            </div>
+            <div class="col-md-4 text-end">
+                <form asp-controller="Login" asp-action="Logout" method="post" class="d-inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-outline-pink">
+                        Log Out
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card h-100 p-3">
+                <div class="text-center">
+                    <h3 class="fw-bold mb-1" style="color: #ec407a;">@Model.CustomerCount</h3>
+                    <p class="mb-0 fw-bold" style="color: #880e4f;">Total Customers</p>
+                    <small class="text-muted">Registered users</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card h-100 p-3">
+                <div class="text-center">
+                    <h3 class="fw-bold mb-1" style="color: #ec407a;">@Model.ProductCount</h3>
+                    <p class="mb-0 fw-bold" style="color: #880e4f;">Total Products</p>
+                    <small class="text-muted">Available items</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card h-100 p-3">
+                <div class="text-center">
+                    <h3 class="fw-bold mb-1" style="color: #ec407a;">@Model.OrderCount</h3>
+                    <p class="mb-0 fw-bold" style="color: #880e4f;">Total Orders</p>
+                    <small class="text-muted">All-time orders</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="stat-card h-100 p-3">
+                <div class="text-center">
+                    <h3 class="fw-bold mb-1" style="color: #ec407a;">@Model.PendingOrdersCount</h3>
+                    <p class="mb-0 fw-bold" style="color: #880e4f;">Pending Orders</p>
+                    <small class="text-muted">Awaiting processing</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="row">
+        <div class="col-12">
+            <h3 class="mb-4" style="color: #880e4f;">Quick Actions</h3>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Manage Customers -->
+        <div class="col-xl-4 col-md-6">
+            <div class="action-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(45deg, #fce4ec, #f8bbd9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                            <span style="color: #ec407a; font-size: 1.5rem;">👥</span>
+                        </div>
+                    </div>
+                    <h5 style="color: #880e4f;">Manage Customers</h5>
+                    <p class="text-muted mb-3">View, edit, and manage customer accounts and information</p>
+                    <a asp-controller="Customer" asp-action="Index" class="btn btn-pink w-100">
+                        Manage Customers
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manage Products -->
+        <div class="col-xl-4 col-md-6">
+            <div class="action-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(45deg, #fce4ec, #f8bbd9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                            <span style="color: #ec407a; font-size: 1.5rem;">📦</span>
+                        </div>
+                    </div>
+                    <h5 style="color: #880e4f;">Manage Products</h5>
+                    <p class="text-muted mb-3">Add, edit, and manage product catalog and inventory</p>
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-pink w-100">
+                        Manage Products
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- View & Process Orders -->
+        <div class="col-xl-4 col-md-6">
+            <div class="action-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(45deg, #fce4ec, #f8bbd9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                            <span style="color: #ec407a; font-size: 1.5rem;">🛒</span>
+                        </div>
+                    </div>
+                    <h5 style="color: #880e4f;">View & Process Orders</h5>
+                    <p class="text-muted mb-3">Manage all customer orders and update order status</p>
+                    <a asp-controller="Order" asp-action="Manage" class="btn btn-pink w-100">
+                        Process Orders
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- View Uploaded Files -->
+        <div class="col-xl-4 col-md-6">
+            <div class="action-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(45deg, #fce4ec, #f8bbd9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                            <span style="color: #ec407a; font-size: 1.5rem;">📎</span>
+                        </div>
+                    </div>
+                    <h5 style="color: #880e4f;">View Uploaded Files</h5>
+                    <p class="text-muted mb-3">Access and manage customer uploaded payment proofs</p>
+                    <a asp-controller="Upload" asp-action="Index" class="btn btn-pink w-100">
+                        View Files
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manage Privacy Policy -->
+        <div class="col-xl-4 col-md-6">
+            <div class="action-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(45deg, #fce4ec, #f8bbd9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                            <span style="color: #ec407a; font-size: 1.5rem;">🔒</span>
+                        </div>
+                    </div>
+                    <h5 style="color: #880e4f;">Manage Privacy Policy</h5>
+                    <p class="text-muted mb-3">Update and manage website privacy policy content</p>
+                    <a asp-controller="Home" asp-action="Privacy" class="btn btn-pink w-100">
+                        Manage Policy
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Overview -->
+        <div class="col-xl-4 col-md-6">
+            <div class="action-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="mb-3">
+                        <div style="width: 80px; height: 80px; background: linear-gradient(45deg, #fce4ec, #f8bbd9); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                            <span style="color: #ec407a; font-size: 1.5rem;">📊</span>
+                        </div>
+                    </div>
+                    <h5 style="color: #880e4f;">System Overview</h5>
+                    <p class="text-muted mb-3">View detailed analytics and system performance metrics</p>
+                    <a href="#" class="btn btn-outline-pink w-100" onclick="alert('Analytics dashboard coming soon!')">
+                        View Analytics
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity -->
+    @if (Model.RecentOrders.Any())
+    {
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header text-white py-3" style="background: linear-gradient(45deg, #ec407a, #ad1457);">
+                        <h5 class="mb-0">Recent Orders</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Product</th>
+                                        <th>Date</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var order in Model.RecentOrders.Take(5))
+                                    {
+                                        <tr>
+                                            <td><small>@(order.Id?.Length > 8 ? order.Id[..8] + "…" : order.Id)</small></td>
+                                            <td>@order.Username</td>
+                                            <td>@order.ProductName</td>
+                                            <td><small>@order.OrderDateUtc?.ToString("MMM dd")</small></td>
+                                            <td>@order.TotalAmount.ToString("C")</td>
+                                            <td>
+                                                <span class="badge @(order.Status.ToString() == "Submitted" ? "bg-warning" : order.Status.ToString() == "Processing" ? "bg-info" : "bg-success")">
+                                                    @order.Status
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
